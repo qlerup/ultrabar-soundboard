@@ -41,7 +41,14 @@ def package():
     boxes = {f"pad{i+1}": [8+198*(i%4),35+480*(i//4),189,448] for i in range(8)}
     audio = dict(slots=5, clips=boxes, stop=[800,515,192,448],
                  microphone="voice", output="destination", monitor="headphones",
-                 voiceGain="micLevel", clipGain="clipLevel")
+                 voiceGain="micLevel", clipGain="clipLevel",
+                 setup=dict(provider="vb-cable-46", trigger="firstOpen",
+                            missing="No CABLE Input found. Open VB-CABLE setup if the driver is missing, or restart Windows after installing.",
+                            retry="Open VB-CABLE setup",
+                            starting="Soundboard is downloading and verifying VB-CABLE from VB-Audio. Windows will ask for administrator approval.",
+                            opened="Choose Install Driver, then restart Windows. If setup offers to remove an existing driver, cancel and check your sound settings.",
+                            ready="Select CABLE Input here. In your chat app, select CABLE Output as the microphone.",
+                            linux="Choose a virtual sink and use its monitor as your chat microphone."))
     fields = [dict(key=k,label=label,type="string",default="",maxLength=128)
               for k,label in [("destination","Send mix to"), ("voice","Microphone (optional)"),
                               ("headphones","Hear clips locally (optional)"),
@@ -54,7 +61,7 @@ def package():
             dict(id="theme",label="Colors",fields=list(colors))]
     panel = dict(api=2, settings=dict(api=1,fields=fields,tabs=tabs), layout=layout,
                  program=dict(api=1,pc=dict(audio=audio)),
-                 help="Choose CABLE Input and up to eight MP3 clips under 3 MB, max 60 seconds each. Deploy and keep Studio connected. Use CABLE Output as your chat microphone. Tap to unfold, swipe down to close.")
+                 help="Choose up to eight MP3 clips under 3 MB, max 60 seconds each. Deploy and keep Studio connected. Use CABLE Output as your chat microphone. Tap to unfold, swipe down to close.")
     return dict(widgetApi=1,runtime="studio-native-v1",
                 widgets=[dict(id="soundboard",name="Soundboard",kind="scene",studio=panel,**colors)])
 
