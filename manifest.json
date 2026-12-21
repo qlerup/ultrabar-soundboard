@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "qlerup.core.soundboard",
+  "name": "Soundboard",
+  "description": "Open eight MP3 pads across five CoreBAR slots. Mix clips with your voice through VB-CABLE and optionally hear them in your headphones.",
+  "version": "1.0.0",
+  "type": "corebar-widget",
+  "license": "Proprietary; unmodified official releases may be used",
+  "compatibility": {
+    "minStudioVersion": "0.52.97",
+    "hostApi": 1,
+    "models": [
+      "CB01"
+    ],
+    "abis": [
+      "armeabi-v7a"
+    ],
+    "lineosVersions": [
+      "1.0.9"
+    ]
+  },
+  "permissions": []
+}
