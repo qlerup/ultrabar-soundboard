@@ -43,7 +43,8 @@ colors = dict(background="#101827", textColor="#F6FAFF", accent="#58E6C6")
 def package():
     boxes = {f"pad{i+1}": [8+198*(i%4),35+480*(i//4),189,448] for i in range(8)}
     audio = dict(slots=5, clips=boxes, stop=[800,620,192,343],
-                 library=dict(swipe=True, home=[800,35,192,270], previous=[800,330,92,265], next=[900,330,92,265]),
+                 library=dict(swipe=True, progress=dict(color="#58E6C6", opacity=34, radius=12),
+                              home=[800,35,192,270], previous=[800,330,92,265], next=[900,330,92,265]),
                  microphone="voice", output="destination", monitor="headphones",
                  voiceGain="micLevel", clipGain="clipLevel",
                  setup=dict(provider="vb-cable-46", trigger="firstOpen",
@@ -65,7 +66,7 @@ def package():
             dict(id="theme",label="Colors",fields=list(colors))]
     panel = dict(api=2, settings=dict(api=1,fields=fields,tabs=tabs), layout=layout,
                  program=dict(api=1,pc=dict(audio=audio)),
-                 help="Choose a folder in Sounds. Drag MP3 or WAV files (max 60 seconds each) to the card. Organize groups and pages in the expanded board. Deploy and keep Studio connected. Use CABLE Output as your chat microphone. Swipe left or right for pages, down to close.")
+                 help="Choose a folder in Sounds. Drag MP3 or WAV files to the card. The playing pad fills as the audio plays. Organize groups and pages in the expanded board. Deploy and keep Studio connected. Use CABLE Output as your chat microphone. Swipe left or right for pages, down to close.")
     return dict(widgetApi=1,runtime="studio-native-v1",
                 widgets=[dict(id="soundboard",name="Soundboard",kind="scene",studio=panel,**colors)])
 
