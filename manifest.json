@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "qlerup.core.soundboard",
   "name": "Soundboard",
-  "description": "Drag local MP3 and WAV files into named groups. Browse eight pads per page on Core and mix clips with your microphone on the PC. Offers VB-CABLE setup on Windows.",
-  "version": "1.1.0",
+  "description": "Drag local MP3 and WAV files into named groups. Swipe through eight pads per page on Core and mix clips with your microphone on the PC. Offers VB-CABLE setup on Windows.",
+  "version": "1.1.1",
   "type": "corebar-widget",
   "license": "Proprietary; unmodified official releases may be used",
   "compatibility": {
-    "minStudioVersion": "0.53.0",
+    "minStudioVersion": "0.53.3",
     "hostApi": 1,
     "models": [
       "CB01"
