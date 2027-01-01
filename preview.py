@@ -12,6 +12,6 @@ def render(path, nodes, width, height, **values):
 
 
 validate(layout)
-labels = ["Airhorn", "Applause", "Drum roll", "Victory", "Laugh", "Doorbell", "Rewind", ""]
-render("preview.png", expanded(), 1380, 230, **{f"pad{i+1}": v for i, v in enumerate(labels)})
+labels = ["[+] Reactions", "Applause", "Drum roll", "Victory", "Laugh", "Doorbell", "Rewind", ""]
+render("preview.png", expanded(), 1380, 230, audioGroup="All sounds", audioPage="1 / 3", **{f"pad{i+1}": v for i, v in enumerate(labels)})
 render("icon.png", wave(), 256, 256)

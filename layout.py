@@ -27,19 +27,23 @@ def expanded():
             text([x+12,y+210,165,182],"{"+key+"}",25,"$textColor",when=key),
             text([x+12,y+210,165,182],"Empty",20,"#8594AC",unless=key)])
     return nodes + [
-        rect([800,35,192,448],"#223749"),
-        text([810,86,172,140],"SOUNDBOARD",17,"$accent",align="center"),
-        text([810,234,172,160],"VB-CABLE",23,align="center"),
-        rect([800,515,192,448],"#502A3A"),
-        rect([842,687,18,108],"#FF91AA",4),
-        text([874,610,100,248],"Stop",26,"#FFB6C7")]
+        rect([800,35,192,270],"#223749"),
+        text([806,45,180,118],"{settings.audioGroup}",18,"$accent",align="center"),
+        text([806,167,180,110],"Home  {settings.audioPage}",16,align="center"),
+        rect([800,330,92,265],"#303D59"),
+        rect([900,330,92,265],"#303D59"),
+        text([800,330,92,265],"Prev",21,align="center"),
+        text([900,330,92,265],"Next",21,align="center"),
+        rect([800,620,192,343],"#502A3A"),
+        text([800,620,192,343],"Stop",26,"#FFB6C7",align="center")]
 
 layout = dict(large=compact(24), small=compact(14), expanded=expanded())
 colors = dict(background="#101827", textColor="#F6FAFF", accent="#58E6C6")
 
 def package():
     boxes = {f"pad{i+1}": [8+198*(i%4),35+480*(i//4),189,448] for i in range(8)}
-    audio = dict(slots=5, clips=boxes, stop=[800,515,192,448],
+    audio = dict(slots=5, clips=boxes, stop=[800,620,192,343],
+                 library=dict(home=[800,35,192,270], previous=[800,330,92,265], next=[900,330,92,265]),
                  microphone="voice", output="destination", monitor="headphones",
                  voiceGain="micLevel", clipGain="clipLevel",
                  setup=dict(provider="vb-cable-46", trigger="firstOpen",
@@ -57,14 +61,14 @@ def package():
                for k,label,gain in [("micLevel","Voice level (%)",85),("clipLevel","Clip level (%)",65)]]
     fields += [dict(key=k,label=k.title(),type="color",default=v) for k,v in colors.items()]
     tabs = [dict(id="mix",label="Mixer",fields=["destination","voice","headphones","micLevel","clipLevel"]),
-            dict(id="sounds",label="MP3 clips",fields=list(boxes)),
+            dict(id="sounds",label="Sounds",fields=list(boxes)),
             dict(id="theme",label="Colors",fields=list(colors))]
     panel = dict(api=2, settings=dict(api=1,fields=fields,tabs=tabs), layout=layout,
                  program=dict(api=1,pc=dict(audio=audio)),
-                 help="Choose up to eight MP3 clips under 3 MB, max 60 seconds each. Deploy and keep Studio connected. Use CABLE Output as your chat microphone. Tap to unfold, swipe down to close.")
+                 help="Choose a folder in Sounds. Drag MP3 or WAV files (max 60 seconds each) to the card. Organize groups and pages in the expanded board. Deploy and keep Studio connected. Use CABLE Output as your chat microphone. Tap to unfold, swipe down to close.")
     return dict(widgetApi=1,runtime="studio-native-v1",
                 widgets=[dict(id="soundboard",name="Soundboard",kind="scene",studio=panel,**colors)])
 
 
 if __name__ == "__main__":
-    Path("widget.json").write_text(json.dumps(package(),indent=2)+"\n",encoding="utf-8")
+    Path("widget.json").write_text(json.dumps(package(),indent=2)+"\n",encoding="utf-8",newline="\n")
